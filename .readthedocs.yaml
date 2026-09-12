@@ -1,0 +1,28 @@
+# https://docs.readthedocs.com/platform/stable/intro/zensical.html
+# https://docs.readthedocs.com/platform/stable/config-file/v2.html
+
+# version tells Read the Docs how to process this file
+# the current and only supported version is version 2
+version: 2
+
+build:
+  os: ubuntu-lts-latest
+  tools:
+    python: latest
+  jobs:
+    pre_build:
+      - rm -rf $READTHEDOCS_OUTPUT/html/
+    build:
+      html:
+        - zensical build
+    post_build:
+      # copy the built site into the directory Read the Docs publishes
+      - mkdir -p $READTHEDOCS_OUTPUT/html/
+      - cp -r site/* $READTHEDOCS_OUTPUT/html/
+
+python:
+  install:
+    - method: uv
+      command: sync
+      groups:
+        - docs

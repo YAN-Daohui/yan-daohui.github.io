@@ -1,0 +1,61 @@
+[project]
+name = "YAN-Daohui-github-io"
+version = "0.0.0"
+description = "Once upon a time, a cactus had a daydream, and from it, down poured the rain. Love, YAN-Daohui"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.md"]
+authors = [
+    { name = "YAN-Daohui", email = "yan.daohui@foxmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.urls]
+homepage = "https://YAN-Daohui.readthedocs.io"
+repository = "https://github.com/YAN-Daohui/YAN-Daohui.github.io"
+
+[dependency-groups]
+dev = []
+docs = [
+    "chloroplast",
+    "zensical",
+]
+
+# https://docs.astral.sh/ruff/
+[tool.ruff]
+# enable preview features
+preview = true
+indent-width = 4
+line-length = 79
+
+[tool.ruff.lint]
+extend-select = [
+    "correctness",  # outright wrong code, must fix
+    "suspicious",   # likely wrong code, can be suppressed
+    "complexity",   # can be simpler or more readable
+    "performance",  # can be more efficient
+    "style",        # cab be more idiomatically
+    "security",     # security vulnerabilities, sometimes false positive
+    "formatting",   # formatting issues, generally redundant with formatters
+    "pedantic",     # enforce styles that are too opinionated or conflicting
+    # "restriction",  # restrict usage of certain features in arbitrary ways
+]
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes = "single"
+multiline-quotes = "double"
+docstring-quotes = "double"
+
+[tool.ruff.lint.flake8-copyright]
+notice-rgx = "(?i)(?:Copyright|©)\\s+\\d{4}(?:\\s*-\\s*\\d{4})?"
+
+[tool.ruff.format]
+quote-style = "single"
+nested-string-quote-style = "preferred"
+indent-style = "space"
+line-ending = "lf"
+docstring-code-format = true
+
+[tool.ruff.analyze]
+detect-string-imports = true
